@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}Home — Polar Science Outreach Portal{% endblock %}
+{% block content %}
+
+  <!-- Hero Section -->
+  <section class="relative h-[78vh] min-h-[642px] overflow-hidden">
+    <img class="absolute inset-0 w-full h-full object-cover"
+      src="https://images.unsplash.com/photo-1670595441992-19edcb97700c?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      alt="Research vessel navigating through sea ice">
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/55 via-navy-950/35 to-navy-950/85"></div>
+    <div class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20">
+      <p class="text-amber-300 font-bold tracking-wide text-sm sm:text-base mb-4 uppercase">National archive &middot; open to the public</p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white max-w-3xl leading-tight">India's Polar Science, Made Public</h1>
+      <p class="mt-5 text-lg text-ice-100/90 max-w-2xl">A structured, searchable archive of expedition reports, datasets, publications, and media.</p>
+      <div class="mt-8">
+        <a class="inline-flex items-center gap-2 rounded-full bg-amber-400 hover:bg-amber-500 text-navy-950 font-bold px-7 py-3.5 text-sm sm:text-base transition-colors shadow-lg" href="{{ url_for('archives') }}">
+          Browse the archive
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Stats Bar -->
+  <section class="bg-[#a2d2ff]/40 text-navy-950 border-b border-[#a2d2ff]/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 divide-y divide-navy-950/10 lg:divide-y-0 lg:divide-x lg:divide-navy-950/10">
+      <div class="py-4 lg:py-0 lg:px-8 first:pl-0"><h2 class="text-4xl font-bold text-navy-950">{{ counts.expeditions }}</h2><p class="mt-1 text-sm font-medium text-navy-950/80">Published expeditions</p></div>
+      <div class="py-4 lg:py-0 lg:px-8"><h2 class="text-4xl font-bold text-navy-950">{{ counts.photos }}</h2><p class="mt-1 text-sm font-medium text-navy-950/80">Photos</p></div>
+      <div class="py-4 lg:py-0 lg:px-8"><h2 class="text-4xl font-bold text-navy-950">{{ counts.datasets }}</h2><p class="mt-1 text-sm font-medium text-navy-950/80">Datasets</p></div>
+      <div class="py-4 lg:py-0 lg:px-8"><h2 class="text-4xl font-bold text-navy-950">{{ counts.publications }}</h2><p class="mt-1 text-sm font-medium text-navy-950/80">Publications</p></div>
+    </div>
+  </section>
+
+  <!-- Full-bleed 100vh 4-Column Feature Section -->
+  <section class="w-full min-h-screen md:h-[100vh] bg-navy-950 overflow-hidden relative">
+    <div class="grid grid-cols-1 md:grid-cols-4 h-full min-h-screen md:min-h-0">
+      
+      <!-- Card 1: Antarctica -->
+      <a href="{{ url_for('archive_region', region='antarctic') }}" 
+         class="group relative block w-full h-[500px] md:h-full overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+        <img src="https://images.unsplash.com/photo-1517783999520-f068d7431a60?auto=format&fit=crop&w=1000&q=80" 
+             alt="Antarctica" 
+             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+        <div class="absolute inset-0 bg-navy-950/20 group-hover:bg-navy-950/80 backdrop-blur-[0px] group-hover:backdrop-blur-sm transition-all duration-300"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/60 pointer-events-none"></div>
+
+        <div class="absolute top-0 inset-x-0 p-6 sm:p-8 z-10">
+          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">Antarctica</h3>
+        </div>
+
+        <div class="absolute inset-x-0 top-28 bottom-0 p-6 sm:p-8 z-10 flex flex-col justify-start opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+          <p class="text-sm sm:text-base text-ice-100 leading-relaxed font-normal">
+            Exploration, automatic weather station records, and long-term scientific research at Maitri and Bharati stations.
+          </p>
+          <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mt-6">
+            Explore Antarctica &rarr;
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 2: Polar science -->
+      <a href="{{ url_for('datasets') }}" 
+         class="group relative block w-full h-[500px] md:h-full overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1000&q=80" 
+             alt="Polar science" 
+             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+        <div class="absolute inset-0 bg-navy-950/20 group-hover:bg-navy-950/80 backdrop-blur-[0px] group-hover:backdrop-blur-sm transition-all duration-300"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/60 pointer-events-none"></div>
+
+        <div class="absolute top-0 inset-x-0 p-6 sm:p-8 z-10">
+          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">Polar science</h3>
+        </div>
+
+        <div class="absolute inset-x-0 top-28 bottom-0 p-6 sm:p-8 z-10 flex flex-col justify-start opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+          <p class="text-sm sm:text-base text-ice-100 leading-relaxed font-normal">
+            Open-access glaciology, oceanography CTD profiles, atmospheric chemistry, and ice-core observations.
+          </p>
+          <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mt-6">
+            Browse Datasets &rarr;
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 3: Polar capabilities -->
+      <a href="{{ url_for('institutional_activities') }}" 
+         class="group relative block w-full h-[500px] md:h-full overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+        <img src="https://images.unsplash.com/photo-1548574505-5e2386903d8f?auto=format&fit=crop&w=1000&q=80" 
+             alt="Polar capabilities" 
+             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+        <div class="absolute inset-0 bg-navy-950/20 group-hover:bg-navy-950/80 backdrop-blur-[0px] group-hover:backdrop-blur-sm transition-all duration-300"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/60 pointer-events-none"></div>
+
+        <div class="absolute top-0 inset-x-0 p-6 sm:p-8 z-10">
+          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">Polar capabilities</h3>
+        </div>
+
+        <div class="absolute inset-x-0 top-28 bottom-0 p-6 sm:p-8 z-10 flex flex-col justify-start opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+          <p class="text-sm sm:text-base text-ice-100 leading-relaxed font-normal">
+            We operate India's polar research infrastructure to support scientific discovery. For our own scientists, and for other national and international researchers.
+          </p>
+          <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mt-6">
+            View Capabilities &rarr;
+          </span>
+        </div>
+      </a>
+
+      <!-- Card 4: Vessels & Logistics -->
+      <a href="{{ url_for('archives') }}" 
+         class="group relative block w-full h-[500px] md:h-full overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80" 
+             alt="Vessels & Logistics" 
+             class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+        <div class="absolute inset-0 bg-navy-950/20 group-hover:bg-navy-950/80 backdrop-blur-[0px] group-hover:backdrop-blur-sm transition-all duration-300"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/60 pointer-events-none"></div>
+
+        <div class="absolute top-0 inset-x-0 p-6 sm:p-8 z-10">
+          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">Polar Vessels &amp; Logistics</h3>
+        </div>
+
+        <div class="absolute inset-x-0 top-28 bottom-0 p-6 sm:p-8 z-10 flex flex-col justify-start opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+          <p class="text-sm sm:text-base text-ice-100 leading-relaxed font-normal">
+            Ice-class research vessels, maritime oceanographic expeditions, and Southern Ocean logistic operations.
+          </p>
+          <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mt-6">
+            View All Archives &rarr;
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Did You Know Section (Pastel Lavender Fill #CDB4DB) -->
+  <section class="bg-[#cdb4db]/35 text-navy-950 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 class="text-2xl sm:text-3xl font-bold mb-8 text-navy-950">Did You Know?</h3>
+      {% if did_you_know %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {% for item in did_you_know %}
+            <div class="bg-white/80 backdrop-blur rounded-2xl p-6 border border-[#cdb4db]/50 shadow-sm">
+              <h4 class="text-lg font-bold text-navy-950">{{ item.title }}</h4>
+              <p class="mt-2 text-sm text-navy-950/80 leading-relaxed">{{ item.text }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}<p class="text-navy-950/70">Check back soon for polar facts.</p>{% endif %}
+    </div>
+  </section>
+
+  <!-- Latest Expeditions Section (Pastel Icy Blue Fill #BDEOFE + Unrounded Sharp Cards matching media_1789366951012.png) -->
+  <section class="bg-[#bde0fe]/30 text-navy-950 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-baseline justify-between mb-8">
+        <h3 class="text-2xl sm:text-3xl font-bold text-navy-950">Latest expeditions</h3>
+        <a href="{{ url_for('archives') }}" class="text-sm font-bold text-navy-950 hover:underline">See all &rarr;</a>
+      </div>
+      {% if latest %}
+        <!-- Sharp Rectangular Cards Grid (NO rounded borders, NO container box — Matching media_1789366951012.png) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+          {% for e in latest %}
+            <a href="{{ url_for('expedition_detail', expedition_id=e.id) }}" class="group flex flex-col">
+              <!-- Sharp 16:9 Photo Thumbnail (NO rounded corners, NO box) -->
+              <div class="w-full aspect-video bg-navy-950 overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1517783999520-f068d7431a60?auto=format&fit=crop&w=600&q=80" 
+                     alt="{{ e.title }}" class="w-full h-full object-cover rounded-none group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <h5 class="text-lg font-bold text-navy-950 mt-3 group-hover:text-amber-600 transition-colors leading-snug">{{ e.title }}</h5>
+              <p class="mt-1 text-xs font-semibold text-navy-950/60">{{ e.location_name or "Maitri / Bharati" }} &middot; {{ e.season or "" }}</p>
+              <p class="mt-2 text-sm text-navy-950/80 line-clamp-3 leading-relaxed">{{ (e.summary or "")[:130] }}...</p>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}<p class="text-navy-950/70">No published expeditions yet.</p>{% endif %}
+    </div>
+  </section>
+
+  <!-- News Section (Pastel Petal Pink Fill #FFC8DD) -->
+  <section id="news" class="bg-[#ffc8dd]/35 text-navy-950 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h3 class="text-2xl sm:text-3xl font-bold text-navy-950 mb-8">News</h3>
+      {% if news_items %}
+        <div class="news-track flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden" id="news-track">
+          {% for n in news_items %}
+            <article class="news-card snap-start shrink-0 basis-80 max-w-[85vw] bg-white/90 backdrop-blur rounded-2xl border border-[#ffc8dd]/50 overflow-hidden p-6 shadow-sm">
+              <p class="text-xs font-bold text-navy-950/60 uppercase tracking-wide">{{ n.created_at.strftime('%d %B, %Y') }}</p>
+              <h4 class="mt-2 text-base font-bold text-navy-950 leading-snug">{{ n.title }}</h4>
+              <p class="mt-2 text-sm text-navy-950/80 leading-relaxed">{{ n.text }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}<p class="text-navy-950/70">No news yet.</p>{% endif %}
+    </div>
+  </section>
+
+{% endblock %}

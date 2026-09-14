@@ -1,0 +1,205 @@
+{% extends "base.html" %}
+{% block title %}Review Queue &amp; Staging Area{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-[#003b5c]">Review Queue &amp; Staging Area</h1>
+      <p class="text-sm text-[#003b5c]/70 mt-1">Review AI-generated homefeed posts and copy/export social media captions.</p>
+    </div>
+    {% if draft_content %}
+      <button onclick="exportAllCaptions()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-steel-500 text-white text-xs font-semibold hover:bg-steel-600 shadow-sm transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Export All Staged Captions (.txt)
+      </button>
+    {% endif %}
+  </div>
+
+  <!-- Category 1: Automated Feed Posts -->
+  <div class="mb-12">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Category 1</span>
+        <h3 class="text-xl font-bold text-[#003b5c]">Automated Homefeed Posts</h3>
+      </div>
+      <span class="text-xs text-[#003b5c]/60 font-semibold">{{ home_feed_drafts|length }} post(s) waiting for approval</span>
+    </div>
+
+    {% if home_feed_drafts %}
+    <div class="space-y-4">
+      {% for item in home_feed_drafts %}
+        <div class="bg-white rounded-2xl border border-ice-200 shadow-sm p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              {% if item.section == 'did_you_know' %}
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                  <span>💡 Post Type A: "Did You Know?"</span>
+                </span>
+              {% elif item.section == 'news' %}
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-300">
+                  <span>⚡ Post Type B: "Newsflash"</span>
+                </span>
+              {% else %}
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
+                  <span>{{ item.section.replace('_', ' ')|title }}</span>
+                </span>
+              {% endif %}
+              <span class="text-xs text-[#003b5c]/60 font-medium">Source: {{ item.source_type|capitalize if item.source_type else 'General' }}</span>
+            </div>
+
+            {% if item.expedition_id %}
+              <a href="{{ url_for('expedition_detail', expedition_id=item.expedition_id) }}" target="_blank" class="text-xs text-steel-600 hover:underline font-semibold flex items-center gap-1">
+                <span>View Full Report &rarr;</span>
+              </a>
+            {% elif item.asset_id %}
+              <a href="{{ url_for('dataset_metadata', asset_id=item.asset_id) }}" target="_blank" class="text-xs text-steel-600 hover:underline font-semibold flex items-center gap-1">
+                <span>View Dataset &rarr;</span>
+              </a>
+            {% endif %}
+          </div>
+
+          <form method="post" action="{{ url_for('edit_home_feed', item_id=item.id) }}" class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#003b5c]/70 mb-1">Headline</label>
+              <input type="text" name="title" value="{{ item.title }}" class="w-full font-bold text-[#003b5c] border border-ice-200 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-steel-500">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#003b5c]/70 mb-1">Teaser Content</label>
+              <textarea name="text" rows="3" class="w-full text-[#003b5c]/90 border border-ice-200 rounded-lg px-3.5 py-2 text-sm focus:ring-2 focus:ring-steel-500 leading-relaxed">{{ item.text }}</textarea>
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-steel-500 text-steel-600 hover:bg-steel-500 hover:text-white transition-colors">Save edits</button>
+            </div>
+          </form>
+
+          <div class="mt-4 pt-3 border-t border-navy-950/10 flex items-center justify-between">
+            <div class="flex gap-2">
+              <form method="post" action="{{ url_for('approve_home_feed', item_id=item.id) }}">
+                <button type="submit" class="px-4 py-1.5 rounded-full text-xs font-bold bg-glacier-500 text-white hover:bg-glacier-600 transition-colors shadow-sm">Publish to Homepage</button>
+              </form>
+              <form method="post" action="{{ url_for('delete_home_feed', item_id=item.id) }}" onsubmit="return confirm('Delete this draft? This cannot be undone.');">
+                <button type="submit" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-red-400 text-red-600 hover:bg-red-500 hover:text-white transition-colors">Delete draft</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="bg-white rounded-2xl border border-ice-200 p-6 text-center text-[#003b5c]/70 text-sm">
+        No homepage feed posts waiting for review.
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Category 2: Social Media Captions Staging Area -->
+  <div>
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-steel-600">Category 2</span>
+        <h3 class="text-xl font-bold text-[#003b5c]">Social Media Captions Staging Area</h3>
+      </div>
+      <span class="text-xs text-[#003b5c]/60 font-semibold">{{ draft_content|length }} snippet(s) staged</span>
+    </div>
+
+    {% if draft_content %}
+    <div class="space-y-4">
+      {% for d in draft_content %}
+        <div class="bg-white rounded-2xl border border-ice-200 shadow-sm p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              {% if 'social' in d.platform %}
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                  <span>📱 {{ d.platform.replace('_', ' ')|upper }}</span>
+                </span>
+              {% else %}
+                <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  <span>🌐 {{ d.platform.replace('_', ' ')|upper }}</span>
+                </span>
+              {% endif %}
+              <span class="text-sm font-semibold text-[#003b5c]">Report: {{ d.expedition.title }}</span>
+            </div>
+            <button type="button" onclick="copySnippet(this, 'draft_text_{{ d.id }}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border border-steel-500 text-steel-600 hover:bg-steel-500 hover:text-white transition-all shadow-sm">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              <span>Copy Caption</span>
+            </button>
+          </div>
+
+          <form method="post" action="{{ url_for('edit_content', draft_id=d.id) }}" class="space-y-3">
+            <textarea id="draft_text_{{ d.id }}" name="text" rows="3" 
+                      data-title="{{ d.expedition.title|e }}" data-platform="{{ d.platform }}"
+                      class="social-caption-textarea w-full font-mono text-sm text-[#003b5c] bg-slate-50 border border-ice-200 rounded-xl p-3.5 focus:ring-2 focus:ring-steel-500 leading-relaxed">{{ d.text }}</textarea>
+            <div class="flex gap-2">
+              <button type="submit" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-steel-500 text-steel-600 hover:bg-steel-500 hover:text-white transition-colors">Save edits</button>
+            </div>
+          </form>
+
+          <div class="mt-4 pt-3 border-t border-navy-950/10 flex items-center justify-between">
+            <div class="flex gap-2">
+              <form method="post" action="{{ url_for('approve_content', draft_id=d.id) }}">
+                <button type="submit" class="px-4 py-1.5 rounded-full text-xs font-bold bg-glacier-500 text-white hover:bg-glacier-600 transition-colors shadow-sm">Approve &amp; Archive</button>
+              </form>
+              <form method="post" action="{{ url_for('delete_content', draft_id=d.id) }}" onsubmit="return confirm('Delete this caption draft? This cannot be undone.');">
+                <button type="submit" class="px-3.5 py-1.5 rounded-full text-xs font-medium border border-red-400 text-red-600 hover:bg-red-500 hover:text-white transition-colors">Delete draft</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      <div class="bg-white rounded-2xl border border-ice-200 p-6 text-center text-[#003b5c]/70 text-sm">
+        No social media captions staged in the review panel.
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+function copySnippet(btn, elementId) {
+  const textarea = document.getElementById(elementId);
+  if (!textarea) return;
+  navigator.clipboard.writeText(textarea.value).then(() => {
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '✓ Copied!';
+    btn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+    }, 2000);
+  }).catch(() => {
+    textarea.select();
+    document.execCommand('copy');
+    alert('Caption copied to clipboard!');
+  });
+}
+
+function exportAllCaptions() {
+  const textareas = document.querySelectorAll('.social-caption-textarea');
+  if (!textareas.length) {
+    alert('No social captions staged for export.');
+    return;
+  }
+  let exportText = "========================================\n";
+  exportText += "  STAGED POLAR SOCIAL MEDIA CAPTIONS\n";
+  exportText += "========================================\n\n";
+
+  textareas.forEach((ta, idx) => {
+    const title = ta.getAttribute('data-title') || 'Polar Report';
+    const platform = ta.getAttribute('data-platform') || 'Social Media';
+    exportText += `[${idx + 1}] PLATFORM: ${platform.toUpperCase()}\n`;
+    exportText += `SOURCE: ${title}\n`;
+    exportText += `CAPTION:\n${ta.value.trim()}\n`;
+    exportText += `\n----------------------------------------\n\n`;
+  });
+
+  const blob = new Blob([exportText], { type: 'text/plain;charset=utf-8' });
+  const downloadLink = document.createElement('a');
+  downloadLink.href = URL.createObjectURL(blob);
+  downloadLink.download = `staged_polar_social_captions.txt`;
+  document.body.appendChild(downloadLink);
+  downloadLink.click();
+  document.body.removeChild(downloadLink);
+}
+</script>
+{% endblock %}

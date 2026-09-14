@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% block title %}{{ asset.title or asset.original_filename }} — Metadata Record{% endblock %}
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
+
+  <!-- Top Action Tabs / Bar (Matching Image 4: Brief Record | Full Record | View XML | Plain Explanation | Preview | Download) -->
+  <div class="flex flex-wrap items-center gap-2 mb-6 border-b border-gray-200 pb-3">
+    <button type="button" id="tabBriefBtn" onclick="switchMetadataTab('brief')" 
+            class="px-5 py-2 text-xs font-bold rounded-lg transition-colors bg-navy-950 text-white shadow-sm">
+      Brief Record
+    </button>
+
+    <button type="button" id="tabStudentBtn" onclick="switchMetadataTab('student')" 
+            class="px-5 py-2 text-xs font-bold rounded-lg transition-colors bg-ice-100 text-navy-950 hover:bg-ice-200 border border-ice-200">
+      <span class="flex items-center gap-1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        AI Student Explanation
+      </span>
+    </button>
+
+    <button type="button" onclick="previewAssetFile({{ asset.id }})" 
+            class="px-5 py-2 text-xs font-bold rounded-lg transition-colors bg-glacier-400/40 text-navy-950 hover:bg-glacier-400 border border-glacier-500/30 flex items-center gap-1">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Preview Data Table
+    </button>
+
+    <a href="{{ url_for('uploaded_file', filename=asset.file_path.split('/', 1)[-1], download=1) }}" 
+       class="px-5 py-2 text-xs font-bold rounded-lg transition-colors bg-amber-400 hover:bg-amber-500 text-navy-950 shadow-sm flex items-center gap-1">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+      Download Data
+    </a>
+
+    <button type="button" onclick="switchMetadataTab('xml')" 
+            class="px-4 py-2 text-xs font-semibold rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200">
+      View XML / JSON
+    </button>
+
+    {% if current_user.is_authenticated and current_user.role == 'admin' %}
+      <form method="post" action="{{ url_for('delete_asset', asset_id=asset.id) }}" onsubmit="return confirm('Delete this dataset permanently?');" class="inline">
+        <button type="submit" class="px-4 py-2 text-xs font-bold rounded-lg bg-red-100 text-red-600 hover:bg-red-600 hover:text-white transition-colors">
+          Delete Dataset
+        </button>
+      </form>
+    {% endif %}
+  </div>
+
+  <!-- Brief Record Tab Content (Matching Image 4 layout) -->
+  <div id="tabBriefContent" class="bg-white rounded-2xl p-6 sm:p-10 border border-gray-200 shadow-sm space-y-8">
+    
+    <!-- Title Section -->
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-navy-950/50 block mb-1">Title</span>
+      <h1 class="text-2xl font-extrabold text-[#003b5c] leading-tight">{{ asset.title or asset.original_filename }}</h1>
+    </div>
+
+    <!-- Abstract Section -->
+    <div>
+      <h3 class="text-xs font-bold uppercase tracking-wider text-navy-950/50 mb-1">Abstract</h3>
+      <p class="text-sm text-[#003b5c]/90 leading-relaxed font-normal">
+        {{ asset.plain_explanation or "This dataset contains scientific observations collected in the " ~ (asset.region or 'polar') ~ " region. Parameters include time-series sensor readings, location telemetry, and quality control indicators." }}
+      </p>
+    </div>
+
+    <!-- Purpose Section -->
+    <div>
+      <h3 class="text-xs font-bold uppercase tracking-wider text-navy-950/50 mb-1">Purpose</h3>
+      <p class="text-sm text-[#003b5c]/90 leading-relaxed font-normal">
+        To improve polar climate prediction capability, study atmospheric and oceanographic processes, thermodynamics, and long-term environmental changes.
+      </p>
+    </div>
+
+    <!-- Basic Information Section -->
+    <div class="border-t border-gray-100 pt-6">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-navy-950/50 mb-3">Basic Information</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-8 text-sm">
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Release Date</span><span class="font-mono text-[#003b5c]">: {{ asset.created_at.strftime('%d/%m/%Y') }}</span></div>
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Originating Center</span><span class="text-[#003b5c]">: NCPOR / Polar Record</span></div>
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Data Set Progress</span><span class="text-[#003b5c]">: Complete / In Work</span></div>
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Data Set Language</span><span class="text-[#003b5c]">: English</span></div>
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">File Format</span><span class="font-mono text-[#003b5c]">: {{ asset.original_filename.rsplit('.', 1)[-1].upper() if '.' in asset.original_filename else 'CSV' }}</span></div>
+      </div>
+    </div>
+
+    <!-- ISO Topic Categories -->
+    <div class="border-t border-gray-100 pt-6">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-navy-950/50 mb-3">ISO Topic Categories</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-8 text-sm">
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Category</span><span class="text-[#003b5c]">: {{ category_info.label }}</span></div>
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Topic</span><span class="text-[#003b5c]">: {{ asset.subcategory or asset.tags or 'General Science' }}</span></div>
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Region</span><span class="text-[#003b5c]">: {{ asset.region.title() if asset.region else 'Antarctic' }}</span></div>
+      </div>
+    </div>
+
+    <!-- Personnel -->
+    <div class="border-t border-gray-100 pt-6">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-navy-950/50 mb-3">Personnel</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-8 text-sm">
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Role</span><span class="text-[#003b5c]">: PI (Principal Investigator)</span></div>
+        <div class="flex"><span class="w-40 font-semibold text-[#003b5c]/70">Name</span><span class="text-[#003b5c]">: {{ asset.expedition.lead_pi if asset.expedition and asset.expedition.lead_pi else 'Polar Science Team' }}</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Plain Student Explanation Tab Content -->
+  <div id="tabStudentContent" class="hidden bg-white rounded-2xl p-6 sm:p-10 border border-gray-200 shadow-sm space-y-6">
+    <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 block">Plain Student Explanation</span>
+        <h2 class="text-xl font-bold text-[#003b5c]">{{ asset.title or asset.original_filename }}</h2>
+      </div>
+      <button type="button" onclick="generateStudentExplanation(true)" 
+              class="px-3.5 py-1.5 rounded-full bg-ice-100 hover:bg-ice-200 text-xs font-bold text-navy-950 transition-colors border border-ice-200">
+        Regenerate with AI
+      </button>
+    </div>
+
+    <div id="studentExplanationBox" class="p-6 bg-gradient-to-br from-ice-50 to-blue-50/50 rounded-xl border border-ice-200 text-sm text-[#003b5c] leading-relaxed">
+      {% if asset.plain_explanation %}
+        <p class="font-normal text-base text-[#003b5c]/95">{{ asset.plain_explanation }}</p>
+      {% else %}
+        <div class="text-center py-6">
+          <p class="text-xs text-[#003b5c]/70 mb-3">No student explanation generated yet for this dataset.</p>
+          <button type="button" onclick="generateStudentExplanation()" class="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 text-navy-950 text-xs font-bold transition-colors">
+            Generate Student Explanation with AI
+          </button>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Raw XML / JSON Tab Content -->
+  <div id="tabXmlContent" class="hidden bg-navy-950 rounded-2xl p-6 text-white shadow-sm overflow-x-auto font-mono text-xs">
+    <pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;gmd:MD_Metadata xmlns:gmd="http://www.isotc211.org/2005/gmd"&gt;
+  &lt;gmd:title&gt;{{ asset.title or asset.original_filename }}&lt;/gmd:title&gt;
+  &lt;gmd:fileIdentifier&gt;asset-{{ asset.id }}&lt;/gmd:fileIdentifier&gt;
+  &lt;gmd:category&gt;{{ category_info.label }}&lt;/gmd:category&gt;
+  &lt;gmd:region&gt;{{ asset.region or 'polar' }}&lt;/gmd:region&gt;
+  &lt;gmd:dateStamp&gt;{{ asset.created_at.strftime('%Y-%m-%d') }}&lt;/gmd:dateStamp&gt;
+&lt;/gmd:MD_Metadata&gt;</pre>
+  </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+  function switchMetadataTab(tab) {
+    const briefBtn = document.getElementById('tabBriefBtn');
+    const studentBtn = document.getElementById('tabStudentBtn');
+    const briefContent = document.getElementById('tabBriefContent');
+    const studentContent = document.getElementById('tabStudentContent');
+    const xmlContent = document.getElementById('tabXmlContent');
+
+    briefContent.classList.add('hidden');
+    studentContent.classList.add('hidden');
+    xmlContent.classList.add('hidden');
+
+    briefBtn.className = "px-5 py-2 text-xs font-bold rounded-lg transition-colors bg-ice-100 text-navy-950 hover:bg-ice-200 border border-ice-200";
+    studentBtn.className = "px-5 py-2 text-xs font-bold rounded-lg transition-colors bg-ice-100 text-navy-950 hover:bg-ice-200 border border-ice-200";
+
+    if (tab === 'brief') {
+      briefContent.classList.remove('hidden');
+      briefBtn.className = "px-5 py-2 text-xs font-bold rounded-lg transition-colors bg-navy-950 text-white shadow-sm";
+    } else if (tab === 'student') {
+      studentContent.classList.remove('hidden');
+      studentBtn.className = "px-5 py-2 text-xs font-bold rounded-lg transition-colors bg-navy-950 text-white shadow-sm";
+    } else if (tab === 'xml') {
+      xmlContent.classList.remove('hidden');
+    }
+  }
+
+  function generateStudentExplanation(force = false) {
+    const box = document.getElementById('studentExplanationBox');
+    box.innerHTML = `
+      <div class="flex items-center justify-center py-6 text-navy-950/70 gap-2">
+        <svg class="animate-spin h-5 w-5 text-steel-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        <span class="text-xs font-bold">AI is translating dataset into a plain student explanation...</span>
+      </div>`;
+
+    fetch(`/asset/{{ asset.id }}/explain${force ? '?force=1' : ''}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.explanation) {
+          box.innerHTML = `<p class="font-normal text-base text-[#003b5c]/95">${data.explanation}</p>`;
+        } else {
+          box.innerHTML = `<p class="text-xs text-red-600">Failed to generate explanation. Please try again.</p>`;
+        }
+      })
+      .catch(err => {
+        box.innerHTML = `<p class="text-xs text-red-600">Error: ${err.message}</p>`;
+      });
+  }
+</script>
+{% endblock %}

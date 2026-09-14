@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Add Publication{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <h1 class="text-2xl font-semibold text-navy-950 mb-6">Add Publication</h1>
+  <form method="post" enctype="multipart/form-data" class="bg-white rounded-2xl border border-ice-200 shadow-sm p-8 space-y-5">
+    <div>
+      <label class="block text-sm font-medium text-navy-900 mb-1.5">Title *</label>
+      <input type="text" name="title" required class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-steel-500">
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Authors</label><input type="text" name="authors" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+      <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Year</label><input type="number" name="year" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <label class="block text-sm font-medium text-navy-900 mb-1.5">Type</label>
+        <select name="pub_type" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm">
+          <option value="journal">Journal Article</option>
+          <option value="technical_report">Technical Report</option>
+          <option value="conference">Conference Proceedings</option>
+          <option value="thesis">Thesis</option>
+          <option value="book">Book</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-navy-900 mb-1.5">Region</label>
+        <select name="region" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm">
+          <option value="antarctic">Antarctic</option>
+          <option value="arctic">Arctic</option>
+          <option value="southern_ocean">Southern Ocean</option>
+          <option value="himalayan">Himalayan</option>
+        </select>
+      </div>
+    </div>
+    <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Discipline</label><input type="text" name="discipline" placeholder="e.g. Glaciology" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Abstract</label><textarea name="abstract" rows="4" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></textarea></div>
+    <div class="grid grid-cols-2 gap-4">
+      <div><label class="block text-sm font-medium text-navy-900 mb-1.5">DOI</label><input type="text" name="doi" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+      <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Source URL</label><input type="url" name="source_url" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    </div>
+    <div><label class="block text-sm font-medium text-navy-900 mb-1.5">PDF (optional)</label><input type="file" name="file" accept=".pdf" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    <button type="submit" class="px-6 py-2.5 rounded-full bg-steel-500 text-white text-sm font-semibold hover:bg-steel-600">Submit for review</button>
+  </form>
+</div>
+{% endblock %}

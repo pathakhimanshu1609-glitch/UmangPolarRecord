@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Upload Report{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <h1 class="text-2xl font-semibold text-[#003b5c] mb-6">Upload Expedition Report</h1>
+  <form method="post" enctype="multipart/form-data" class="bg-white rounded-2xl border border-ice-200 shadow-sm p-8 space-y-5">
+    <div><label class="block text-sm font-medium text-[#003b5c] mb-1.5">Title *</label><input type="text" name="title" required class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-steel-500"></div>
+    <div class="grid grid-cols-2 gap-4">
+      <div><label class="block text-sm font-medium text-[#003b5c] mb-1.5">Expedition number</label><input type="text" name="expedition_number" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+      <div><label class="block text-sm font-medium text-[#003b5c] mb-1.5">Season</label><input type="text" name="season" placeholder="2024-25" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div><label class="block text-sm font-medium text-[#003b5c] mb-1.5">Region *</label>
+        <select name="region" required class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm">
+          <option value="">Select region</option>
+          {% for r in regions %}<option value="{{ r.value }}">{{ r.label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div><label class="block text-sm font-medium text-[#003b5c] mb-1.5">Lead PI</label><input type="text" name="lead_pi" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    </div>
+    <div><label class="block text-sm font-medium text-[#003b5c] mb-1.5">Location name</label><input type="text" name="location_name" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    <div class="grid grid-cols-2 gap-4">
+      <div><label class="block text-sm font-medium text-[#003b5c] mb-1.5">Latitude</label><input type="text" name="latitude" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+      <div><label class="block text-sm font-medium text-[#003b5c] mb-1.5">Longitude</label><input type="text" name="longitude" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-[#003b5c] mb-1.5">Report file(s) *</label>
+      <input type="file" name="files" multiple required class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm file:mr-4 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-steel-500 file:text-white">
+      <p class="mt-1 text-xs text-[#003b5c]/60">Include the main report PDF, plus any images that belong with it — images will display inline on the report page, not just as downloads.</p>
+    </div>
+    <button type="submit" class="px-6 py-2.5 rounded-full bg-steel-500 text-white text-sm font-semibold hover:bg-steel-600">Publish Report</button>
+  </form>
+</div>
+{% endblock %}

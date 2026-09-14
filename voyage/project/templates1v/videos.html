@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Videos{% endblock %}
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <h1 class="text-3xl font-semibold text-navy-950 mb-6">Videos</h1>
+  <form method="get" class="flex flex-wrap gap-3 mb-8">
+    <select name="region" onchange="this.form.submit()" class="rounded-lg border border-ice-200 px-3 py-2.5 text-sm">
+      <option value="">All regions</option>
+      {% for r in regions %}<option value="{{ r.value }}" {% if selected_region == r.value %}selected{% endif %}>{{ r.label }}</option>{% endfor %}
+    </select>
+  </form>
+  {% if assets %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for a in assets %}
+        <div class="rounded-xl overflow-hidden bg-white border border-ice-200">
+          <video controls class="w-full h-48 object-cover bg-navy-950"><source src="{{ url_for('static', filename=a.file_path) }}"></video>
+          <div class="p-4"><p class="text-sm font-medium text-navy-950">{{ a.title or a.original_filename }}</p><p class="text-xs text-navy-700/60 mt-1">{{ a.expedition.title }}</p></div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}<p class="text-navy-700/70">No videos found.</p>{% endif %}
+</section>
+{% endblock %}

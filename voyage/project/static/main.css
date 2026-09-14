@@ -1,0 +1,53 @@
+/* ---------- Typography & Global Fonts ---------- */
+body, input, select, textarea, button {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+.roboto-font {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+/* ---------- Header dropdowns ---------- */
+.nav-item {
+  position: relative;
+}
+
+.nav-dropdown {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms;
+}
+
+.nav-item:hover .nav-dropdown,
+.nav-item:focus-within .nav-dropdown,
+.nav-item.is-open .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Visible keyboard focus everywhere, independent of mouse hover states */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #4682B4;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-dropdown {
+    transition: none !important;
+  }
+}
+
+header{
+  background-color: #003b5c !important;
+}

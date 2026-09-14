@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Polar Science Outreach Portal{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            thistle: { DEFAULT: '#cdb4db', 100: '#2b1a36', 200: '#57346b', 300: '#824ea1', 400: '#a87ec1', 500: '#cdb4db', 600: '#d6c2e2', 700: '#e0d2e9', 800: '#ebe1f0', 900: '#f5f0f8' },
+            pastel_petal: { DEFAULT: '#ffc8dd', 100: '#5b0023', 200: '#b60046', 300: '#ff116c', 400: '#ff6ca4', 500: '#ffc8dd', 600: '#ffd2e3', 700: '#ffddea', 800: '#ffe9f1', 900: '#fff4f8' },
+            baby_pink: { DEFAULT: '#ffafcc', 100: '#56001f', 200: '#ab003f', 300: '#ff025f', 400: '#ff5895', 500: '#ffafcc', 600: '#ffbed6', 700: '#ffcee0', 800: '#ffdeea', 900: '#ffeff5' },
+            icy_blue: { DEFAULT: '#bde0fe', 100: '#012f57', 200: '#035eaf', 300: '#0f8dfb', 400: '#66b6fd', 500: '#bde0fe', 600: '#cbe6fe', 700: '#d8ecfe', 800: '#e5f3ff', 900: '#f2f9ff' },
+            sky_blue: { DEFAULT: '#a2d2ff', 100: '#002b54', 200: '#0056a7', 300: '#0082fb', 400: '#50aaff', 500: '#a2d2ff', 600: '#b6dcff', 700: '#c8e4ff', 800: '#daedff', 900: '#edf6ff' },
+            navy: { 950: '#012f57', 900: '#002b54', 800: '#035eaf', 700: '#0056a7' },
+            ice: { 50: '#f2f9ff', 100: '#edf6ff', 200: '#e5f3ff' },
+            glacier: { 400: '#a2d2ff', 500: '#66b6fd', 600: '#0f8dfb' },
+            steel: { 400: '#a87ec1', 500: '#035eaf', 600: '#012f57', 700: '#2b1a36' },
+          },
+          fontFamily: { sans: ['"Roboto"', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+  <link href="{{ url_for('static', filename='main.css') }}" rel="stylesheet">
+  {% block head %}{% endblock %}
+</head>
+
+<body class="bg-icy_blue-900 text-[#003b5c] font-sans antialiased">
+
+  <header class="relative z-40 bg-thistle-100 border-b border-thistle-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="{{ url_for('index') }}" class="flex items-center gap-3 shrink-0">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="#ffafcc" stroke-width="2" />
+            <path d="M20 5L23 20L20 35L17 20L20 5Z" fill="#a2d2ff" />
+            <path d="M5 20L20 17L35 20L20 23L5 20Z" fill="#ffc8dd" fill-opacity="0.9" />
+          </svg>
+          <span class="text-lg font-bold tracking-tight text-white">Polar&nbsp;Record<span
+              class="text-baby_pink-500">.</span>in</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1" aria-label="Primary">
+          <a href="{{ url_for('index') }}"
+            class="px-3 py-2 text-sm font-medium text-thistle-800 hover:text-white rounded">Home</a>
+
+          <div class="nav-item relative">
+            <button type="button"
+              class="nav-toggle flex items-center gap-1 px-3 py-2 text-sm font-medium text-thistle-800 hover:text-white rounded">
+              Archives
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div
+              class="nav-dropdown absolute left-0 mt-1 w-56 rounded-xl bg-thistle-100 border border-thistle-200 shadow-xl py-2 z-50">
+              <a href="{{ url_for('archives') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Archives by
+                region</a>
+              <a href="{{ url_for('datasets') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Datasets</a>
+              <a href="{{ url_for('publications') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Publications</a>
+              <a href="{{ url_for('photos') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Photos</a>
+              <a href="{{ url_for('videos') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Videos</a>
+              <a href="{{ url_for('institutional_activities') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Institutional
+                Activities</a>
+            </div>
+          </div>
+
+          {% if current_user.is_authenticated %}
+          <a href="{{ url_for('dashboard') }}"
+            class="px-3 py-2 text-sm font-medium text-thistle-800 hover:text-white rounded">Dashboard</a>
+          <a href="{{ url_for('review') }}"
+            class="px-3 py-2 text-sm font-medium text-thistle-800 hover:text-white rounded">Review</a>
+
+          <div class="nav-item relative">
+            <button type="button"
+              class="nav-toggle flex items-center gap-1 px-3 py-2 text-sm font-medium text-thistle-800 hover:text-white rounded">
+              Upload
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div
+              class="nav-dropdown absolute left-0 mt-1 w-56 rounded-xl bg-thistle-100 border border-thistle-200 shadow-xl py-2 z-50">
+              <a href="{{ url_for('upload_report') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Report</a>
+              <a href="{{ url_for('new_publication') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Publication</a>
+              <a href="{{ url_for('upload_dataset') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Dataset</a>
+              <a href="{{ url_for('upload_photo') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Photo(s)</a>
+              <a href="{{ url_for('upload_video') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Video(s)</a>
+              <a href="{{ url_for('upload_activity') }}"
+                class="block px-4 py-2 text-sm text-thistle-800 hover:bg-thistle-200 hover:text-white">Institutional
+                Activity</a>
+            </div>
+          </div>
+
+          <a href="{{ url_for('logout') }}"
+            class="ml-2 px-4 py-2 text-sm font-bold rounded-full bg-pastel_petal-500 text-pastel_petal-100 hover:bg-pastel_petal-400 transition-colors">Logout</a>
+          {% endif %}
+        </nav>
+
+        <button id="mobile-menu-btn" type="button"
+          class="md:hidden inline-flex items-center justify-center p-2 rounded text-thistle-800"
+          aria-label="Toggle menu">
+          <svg id="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="hidden">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-menu" class="hidden md:hidden border-t border-thistle-200 bg-thistle-100">
+      <div class="px-4 py-3 space-y-1">
+        <a href="{{ url_for('index') }}" class="block px-2 py-2 text-sm text-thistle-800">Home</a>
+        <a href="{{ url_for('archives') }}" class="block px-2 py-2 text-sm text-thistle-800">Archives</a>
+        <a href="{{ url_for('datasets') }}" class="block px-2 py-2 text-sm text-thistle-800">Datasets</a>
+        <a href="{{ url_for('publications') }}" class="block px-2 py-2 text-sm text-thistle-800">Publications</a>
+        <a href="{{ url_for('photos') }}" class="block px-2 py-2 text-sm text-thistle-800">Photos</a>
+        <a href="{{ url_for('videos') }}" class="block px-2 py-2 text-sm text-thistle-800">Videos</a>
+        <a href="{{ url_for('institutional_activities') }}"
+          class="block px-2 py-2 text-sm text-thistle-800">Institutional Activities</a>
+        {% if current_user.is_authenticated %}
+        <a href="{{ url_for('dashboard') }}" class="block px-2 py-2 text-sm text-thistle-800">Dashboard</a>
+        <a href="{{ url_for('review') }}" class="block px-2 py-2 text-sm text-thistle-800">Review</a>
+        <a href="{{ url_for('upload_report') }}" class="block px-2 py-2 text-sm text-thistle-800">Upload Report</a>
+        <a href="{{ url_for('upload_dataset') }}" class="block px-2 py-2 text-sm text-thistle-800">Upload Dataset</a>
+        <a href="{{ url_for('upload_photo') }}" class="block px-2 py-2 text-sm text-thistle-800">Upload Photo</a>
+        <a href="{{ url_for('upload_video') }}" class="block px-2 py-2 text-sm text-thistle-800">Upload Video</a>
+        <a href="{{ url_for('logout') }}" class="block px-2 py-2 text-sm text-baby_pink-500 font-bold">Logout</a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="block px-2 py-2 text-sm font-semibold text-baby_pink-500">Login</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
+    {% for category, message in messages %}
+    <div class="rounded-xl border px-4 py-3 text-sm font-medium
+            {{ 'bg-pastel_petal-900 border-pastel_petal-500/40 text-pastel_petal-200' if category == 'success'
+               else ('bg-red-50 border-red-200 text-red-700' if category == 'danger'
+               else 'bg-sky_blue-900 border-sky_blue-500/40 text-[#003b5c]') }}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <main id="main-content">{% block content %}{% endblock %}</main>
+
+  <footer class="bg-navy-950 text-ice-100  border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <span class="text-lg font-semibold text-ice-50">Polar Record<span class="text-steel-500">.</span>in</span>
+        <p class="mt-3 text-sm text-ice-200/80 max-w-xs">
+          A public, searchable record of India's expeditions, data and research at both poles —
+          kept in the open for scientists, students and citizens alike.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold text-ice-50 mb-3 tracking-wide">Explore</h3>
+        <ul class="space-y-2 text-sm text-ice-200/80">
+          <li><a href="#" class="hover:text-white">Browse the archive</a></li>
+          <li><a href="#news" class="hover:text-white">Latest news</a></li>
+          <li><a href="#" class="hover:text-white">Research partners</a></li>
+          <li><a href="#" class="hover:text-white">Field station reports</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold text-ice-50 mb-3 tracking-wide">About the portal</h3>
+        <ul class="space-y-2 text-sm text-ice-200/80">
+          <li><a href="#" class="hover:text-white">How records are reviewed</a></li>
+          <li><a href="#" class="hover:text-white">Reuse &amp; data policy</a></li>
+          <li><a href="#" class="hover:text-white">Accessibility statement</a></li>
+          <li><a href="#" class="hover:text-white">Contact the editors</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold text-ice-50 mb-3 tracking-wide">Stay in touch</h3>
+        <div class="flex items-center gap-3">
+          <a href="https://www.youtube.com/@NCPORGoaVasco" target="_blank" aria-label="YouTube"
+            class="w-9 h-9 rounded-full border border-navy-700 flex items-center justify-center hover:bg-navy-800">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M23 12s0-3.4-.4-5a3 3 0 0 0-2.1-2.1C18.9 4.5 12 4.5 12 4.5s-6.9 0-8.5.4A3 3 0 0 0 1.4 7 31 31 0 0 0 1 12a31 31 0 0 0 .4 5 3 3 0 0 0 2.1 2.1c1.6.4 8.5.4 8.5.4s6.9 0 8.5-.4A3 3 0 0 0 22.6 17c.4-1.6.4-5 .4-5ZM9.8 15.3V8.7l5.8 3.3-5.8 3.3Z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/ncpor.goa/" target="_blank" aria-label="Instagram"
+            class="w-9 h-9 rounded-full border border-navy-700 flex items-center justify-center hover:bg-navy-800">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="https://x.com/ncaor_goa" target="_blank" aria-label="X"
+            class="w-9 h-9 rounded-full border border-navy-700 flex items-center justify-center hover:bg-navy-800">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.6L4.6 22H1.5l8.1-9.3L1 2h7l4.9 6.1L18.9 2Z" />
+            </svg>
+          </a>
+        </div>
+        <p class="mt-4 text-xs text-ice-200/60">Field despatches, data releases and station updates.</p>
+      </div>
+    </div>
+    <div class="border-t border-navy-800">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 text-xs text-ice-200/60 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>&copy; {{ now.year if now else '2026' }} Polar Record.in — an independent public-outreach archive.</span>
+        <span>Built in the open. Corrections welcome.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global File Preview Modal (Tabular CSV/Excel & Inline PDF Viewer) -->
+  <div id="globalPreviewModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 sm:p-6">
+    <div class="absolute inset-0 bg-navy-950/80 backdrop-blur-sm" onclick="closeGlobalPreview()"></div>
+    <div class="relative bg-white rounded-2xl shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-navy-950/10">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 py-4 bg-navy-950 text-white border-b border-navy-800 shrink-0">
+        <div class="flex items-center gap-3">
+          <span id="globalPreviewBadge" class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md bg-glacier-400 text-navy-950">Preview</span>
+          <h3 id="globalPreviewTitle" class="text-lg font-bold truncate max-w-xl">File Preview</h3>
+        </div>
+        <button type="button" onclick="closeGlobalPreview()" class="text-ice-200 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="globalPreviewBody" class="p-6 overflow-y-auto flex-1 bg-ice-50">
+        <!-- Content dynamically injected here -->
+        <div id="globalPreviewLoading" class="flex flex-col items-center justify-center py-16 text-navy-950/60">
+          <svg class="animate-spin h-8 w-8 text-steel-500 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <p class="text-sm font-medium">Loading preview...</p>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-between px-6 py-3 bg-white border-t border-ice-200 shrink-0">
+        <span id="globalPreviewMeta" class="text-xs font-semibold text-navy-950/60">Preview mode &middot; first rows displayed</span>
+        <div class="flex items-center gap-3">
+          <a id="globalPreviewDownloadBtn" href="#" target="_blank" download class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-400 hover:bg-amber-500 text-navy-950 text-xs font-bold transition-colors shadow-sm">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M2 13h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download File
+          </a>
+          <button type="button" onclick="closeGlobalPreview()" class="px-4 py-2 rounded-full bg-ice-200 hover:bg-ice-300 text-navy-950 text-xs font-semibold transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Global Lightbox Modal (Photos & Videos) -->
+  <div id="globalLightboxModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4">
+    <div class="absolute inset-0 bg-navy-950/90 backdrop-blur-md" onclick="closeGlobalLightbox()"></div>
+    <div class="relative z-10 max-w-5xl w-full max-h-[95vh] flex flex-col items-center justify-center">
+      <button type="button" onclick="closeGlobalLightbox()" class="absolute top-2 right-2 text-white/80 hover:text-white p-2 rounded-full bg-navy-950/50 hover:bg-navy-950 transition-colors z-20">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <div id="lightboxMediaContainer" class="w-full flex items-center justify-center overflow-hidden rounded-xl bg-black/40 border border-white/10 max-h-[80vh]">
+        <!-- Dynamic Photo / Video tag -->
+      </div>
+
+      <div class="mt-4 text-center text-white px-4">
+        <h4 id="lightboxTitle" class="text-lg font-bold"></h4>
+        <p id="lightboxCaption" class="text-xs text-ice-100/80 mt-1 max-w-2xl mx-auto"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>
+    // Preview CSV / Tabular / PDF / Media Files without downloading
+    function previewAssetFile(assetId, customUrl, customTitle, fileType) {
+      const modal = document.getElementById('globalPreviewModal');
+      const body = document.getElementById('globalPreviewBody');
+      const title = document.getElementById('globalPreviewTitle');
+      const badge = document.getElementById('globalPreviewBadge');
+      const meta = document.getElementById('globalPreviewMeta');
+      const downloadBtn = document.getElementById('globalPreviewDownloadBtn');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      body.innerHTML = `
+        <div class="flex flex-col items-center justify-center py-16 text-navy-950/60">
+          <svg class="animate-spin h-8 w-8 text-steel-500 mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          <p class="text-sm font-medium">Parsing and generating preview...</p>
+        </div>`;
+
+      if (customUrl) {
+        downloadBtn.href = customUrl + (customUrl.includes('?') ? '&' : '?') + 'download=1';
+        title.textContent = customTitle || 'Document Preview';
+
+        if (fileType === 'pdf' || (customUrl && customUrl.toLowerCase().endsWith('.pdf'))) {
+          badge.textContent = 'PDF Document';
+          meta.textContent = 'PDF Inline Viewer';
+          body.innerHTML = `<div class="w-full h-[70vh] rounded-xl overflow-hidden border border-navy-950/10 shadow-inner bg-slate-50"><iframe src="${customUrl}" class="w-full h-full border-none"></iframe></div>`;
+          return;
+        } else if (fileType === 'photo' || (customUrl && customUrl.match(/\.(jpg|jpeg|png|webp|gif)$/i))) {
+          badge.textContent = 'Photo Preview';
+          meta.textContent = 'Image View';
+          body.innerHTML = `<div class="flex justify-center p-4 bg-navy-950/5 rounded-xl"><img src="${customUrl}" alt="${customTitle}" class="max-h-[60vh] object-contain rounded shadow"></div>`;
+          return;
+        } else if (fileType === 'video' || (customUrl && customUrl.match(/\.(mp4|webm|mov)$/i))) {
+          badge.textContent = 'Video Preview';
+          meta.textContent = 'Video Player';
+          body.innerHTML = `<div class="flex justify-center bg-black rounded-xl overflow-hidden"><video src="${customUrl}" controls autoplay class="max-h-[60vh] w-full"></video></div>`;
+          return;
+        }
+      }
+
+      if (assetId) {
+        fetch(`/asset/${assetId}/preview`)
+          .then(res => res.json())
+          .then(data => {
+            if (!data.success) {
+              body.innerHTML = `<div class="p-6 text-center text-red-600 bg-red-50 rounded-xl border border-red-200"><p class="font-bold">Preview unavailable</p><p class="text-xs mt-1">${data.error || 'Unable to parse preview.'}</p></div>`;
+              return;
+            }
+
+            title.textContent = data.title;
+            if (data.url) {
+              downloadBtn.href = data.url + (data.url.includes('?') ? '&' : '?') + 'download=1';
+            }
+
+            if (data.type === 'tabular') {
+              badge.textContent = 'CSV / Table Preview';
+              meta.textContent = `Showing first ${data.total_preview_rows} rows of dataset`;
+              
+              let tableHtml = `
+                <div class="overflow-x-auto rounded-xl border border-navy-950/10 shadow-sm bg-white">
+                  <table class="w-full text-left text-xs text-navy-950 border-collapse">
+                    <thead class="bg-navy-950 text-white font-bold uppercase tracking-wider text-[11px]">
+                      <tr>
+                        <th class="px-4 py-3 border-b border-navy-800 w-12 text-center">#</th>
+                        ${data.columns.map(col => `<th class="px-4 py-3 border-b border-navy-800 whitespace-nowrap">${col}</th>`).join('')}
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-ice-200">
+                      ${data.rows.map((row, idx) => `
+                        <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-ice-50'} hover:bg-glacier-400/20">
+                          <td class="px-4 py-2.5 font-mono text-navy-950/50 text-center font-semibold border-r border-ice-200">${idx + 1}</td>
+                          ${row.map(cell => `<td class="px-4 py-2.5 whitespace-nowrap text-navy-950/90">${cell}</td>`).join('')}
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>`;
+              body.innerHTML = tableHtml;
+            } else if (data.url) {
+              previewAssetFile(null, data.url, data.title, data.asset_type || data.type);
+            }
+          })
+          .catch(err => {
+            body.innerHTML = `<div class="p-6 text-center text-red-600 bg-red-50 rounded-xl border border-red-200"><p class="font-bold">Error loading file</p><p class="text-xs mt-1">${err.message}</p></div>`;
+          });
+      }
+    }
+
+    function closeGlobalPreview() {
+      const modal = document.getElementById('globalPreviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Lightbox Viewer for Photos and Videos
+    function openLightbox(mediaUrl, title, caption, isVideo) {
+      const modal = document.getElementById('globalLightboxModal');
+      const container = document.getElementById('lightboxMediaContainer');
+      document.getElementById('lightboxTitle').textContent = title || '';
+      document.getElementById('lightboxCaption').textContent = caption || '';
+
+      if (isVideo) {
+        container.innerHTML = `<video src="${mediaUrl}" controls autoplay class="max-h-[80vh] w-full"></video>`;
+      } else {
+        container.innerHTML = `<img src="${mediaUrl}" alt="${title}" class="max-h-[80vh] max-w-full object-contain">`;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGlobalLightbox() {
+      const modal = document.getElementById('globalLightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('lightboxMediaContainer').innerHTML = '';
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeGlobalPreview();
+        closeGlobalLightbox();
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Polar Record{% endblock %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-navy-950 tracking-tight">System Dashboard</h1>
+      <p class="text-sm text-navy-700/70 mt-1">Overview of archived polar records, pending review queues, and media assets.</p>
+    </div>
+    <div class="flex gap-3">
+      <a href="{{ url_for('review') }}" class="px-5 py-2.5 rounded-full text-sm font-bold bg-amber-400 text-navy-950 hover:bg-amber-500 transition-colors shadow-sm">Review Queue</a>
+    </div>
+  </div>
+
+  <div class="space-y-10">
+    <!-- Section 1: Expeditions Table -->
+    <div class="bg-white border border-ice-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 bg-ice-100/60 border-b border-ice-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-navy-950">Expedition Records</h3>
+        <span class="text-xs font-medium text-navy-700">Expeditions Summary</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-navy-950">
+          <thead class="bg-ice-50/50 text-xs font-semibold uppercase tracking-wider text-navy-700/70 border-b border-ice-200">
+            <tr>
+              <th scope="col" class="px-6 py-3.5">Category Metric</th>
+              <th scope="col" class="px-6 py-3.5 text-center">Record Count</th>
+              <th scope="col" class="px-6 py-3.5">Status</th>
+              <th scope="col" class="px-6 py-3.5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ice-100">
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Total Expeditions</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.total_expeditions }}</td>
+              <td class="px-6 py-4"><span class="text-xs font-medium text-navy-800">All Database Records</span></td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('archives') }}" class="text-xs font-bold text-navy-950 hover:underline">View Archives &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Published Expeditions</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.published_expeditions }}</td>
+              <td class="px-6 py-4"><span class="text-xs font-medium text-navy-800">Live Publicly</span></td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('archives') }}" class="text-xs font-bold text-navy-950 hover:underline">Browse Public &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Pending Approval</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.pending_expeditions }}</td>
+              <td class="px-6 py-4"><span class="text-xs font-medium text-navy-800">Awaiting Admin Review</span></td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('review') }}" class="text-xs font-bold text-navy-950 hover:underline">Review Expeditions &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 2: Attachments & Media Assets Table -->
+    <div class="bg-white border border-ice-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 bg-ice-100/60 border-b border-ice-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-navy-950">Archived Media &amp; Data Assets</h3>
+        <span class="text-xs font-medium text-navy-700">{{ stats.total_assets }} Total Assets</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-navy-950">
+          <thead class="bg-ice-50/50 text-xs font-semibold uppercase tracking-wider text-navy-700/70 border-b border-ice-200">
+            <tr>
+              <th scope="col" class="px-6 py-3.5">Asset Type</th>
+              <th scope="col" class="px-6 py-3.5 text-center">Stored File Count</th>
+              <th scope="col" class="px-6 py-3.5">Access Path</th>
+              <th scope="col" class="px-6 py-3.5 text-right">Quick Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ice-100">
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Photographs</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.photos }}</td>
+              <td class="px-6 py-4 text-xs font-mono text-navy-700/60">/photos</td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('upload_photo') }}" class="text-xs font-bold text-navy-950 hover:underline">Upload Photo &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Videos &amp; Visual Media</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.videos }}</td>
+              <td class="px-6 py-4 text-xs font-mono text-navy-700/60">/videos</td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('upload_video') }}" class="text-xs font-bold text-navy-950 hover:underline">Upload Video &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Scientific Datasets</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.datasets }}</td>
+              <td class="px-6 py-4 text-xs font-mono text-navy-700/60">/datasets</td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('upload_dataset') }}" class="text-xs font-bold text-navy-950 hover:underline">Upload Dataset &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Research Publications</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.publications }}</td>
+              <td class="px-6 py-4 text-xs font-mono text-navy-700/60">/publications</td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('new_publication') }}" class="text-xs font-bold text-navy-950 hover:underline">Add Publication &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 3: Outreach Content Drafts Table -->
+    <div class="bg-white border border-ice-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 bg-ice-100/60 border-b border-ice-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-navy-950">Outreach Content Generation</h3>
+        <span class="text-xs font-medium text-navy-700">AI Outreach Pipeline</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-navy-950">
+          <thead class="bg-ice-50/50 text-xs font-semibold uppercase tracking-wider text-navy-700/70 border-b border-ice-200">
+            <tr>
+              <th scope="col" class="px-6 py-3.5">Draft Status</th>
+              <th scope="col" class="px-6 py-3.5 text-center">Draft Count</th>
+              <th scope="col" class="px-6 py-3.5">Target Destination</th>
+              <th scope="col" class="px-6 py-3.5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ice-100">
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Awaiting Approval</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.draft_content }}</td>
+              <td class="px-6 py-4 text-xs text-navy-700/70">Website Blurbs &amp; Social Captions</td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('review') }}" class="text-xs font-bold text-navy-950 hover:underline">Review Drafts &rarr;</a></td>
+            </tr>
+            <tr class="hover:bg-ice-50/60 transition-colors">
+              <td class="px-6 py-4 font-medium text-navy-950">Approved / Published</td>
+              <td class="px-6 py-4 text-center font-mono font-bold text-base text-navy-950">{{ stats.approved_content }}</td>
+              <td class="px-6 py-4 text-xs text-navy-700/70">Live Expedition Detail Pages</td>
+              <td class="px-6 py-4 text-right"><a href="{{ url_for('archives') }}" class="text-xs font-bold text-navy-950 hover:underline">View Live &rarr;</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Upload Toolbar -->
+  <div class="mt-10 pt-6 border-t border-ice-200 flex flex-wrap gap-3">
+    <a href="{{ url_for('review') }}" class="px-5 py-2.5 rounded-full text-sm font-bold bg-amber-400 text-navy-950 hover:bg-amber-500 transition-colors shadow-sm">Go to review queue</a>
+    <a href="{{ url_for('upload_report') }}" class="px-5 py-2.5 rounded-full text-sm font-bold bg-amber-400 text-navy-950 hover:bg-amber-500 transition-colors shadow-sm">Upload report</a>
+    <a href="{{ url_for('upload_dataset') }}" class="px-5 py-2.5 rounded-full text-sm font-bold bg-amber-400 text-navy-950 hover:bg-amber-500 transition-colors shadow-sm">Upload dataset</a>
+    <a href="{{ url_for('upload_photo') }}" class="px-5 py-2.5 rounded-full text-sm font-bold bg-amber-400 text-navy-950 hover:bg-amber-500 transition-colors shadow-sm">Upload photo</a>
+  </div>
+</div>
+{% endblock %}

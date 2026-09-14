@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% block title %}Home — Polar Science Outreach Portal{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="relative h-[78vh] min-h-screen overflow-hidden">
+  <img class="absolute inset-0 w-full h-full object-cover"
+    src="https://images.unsplash.com/photo-1670595441992-19edcb97700c?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    alt="Research vessel navigating through sea ice">
+  <div class="absolute inset-0 bg-gradient-to-b from-navy-950/55 via-navy-950/35 to-navy-950/85"></div>
+  <div class="relative z-10 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex flex-col justify-end pb-20">
+    <p class="text-amber-300 font-bold tracking-wide text-sm sm:text-base mb-4 uppercase">National archive &middot; open
+      to the public</p>
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white max-w-3xl leading-tight">India's Polar Science,
+      Made Public</h1>
+    <p class="mt-5 text-lg text-ice-100/90 max-w-2xl">A structured, searchable archive of expedition reports, datasets,
+      publications, and media.</p>
+    <div class="mt-8">
+      <a class="inline-flex items-center gap-2 rounded-full bg-amber-400 hover:bg-amber-500 text-[#003b5c] font-bold px-7 py-3.5 text-sm sm:text-base transition-colors shadow-lg"
+        href="{{ url_for('archives') }}">
+        Browse the archive
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Stats Bar -->
+<section class="bg-[#a2d2ff]/40 text-[#003b5c] border-b border-[#a2d2ff]/60">
+  <div
+    class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 divide-y divide-navy-950/10 lg:divide-y-0 lg:divide-x lg:divide-navy-950/10">
+    <div class="py-4 lg:py-0 lg:px-8 first:pl-0">
+      <h2 class="text-4xl font-bold text-[#003b5c]">{{ counts.expeditions }}</h2>
+      <p class="mt-1 text-sm font-medium text-[#003b5c]/80">Published expeditions</p>
+    </div>
+    <div class="py-4 lg:py-0 lg:px-8">
+      <h2 class="text-4xl font-bold text-[#003b5c]">{{ counts.photos }}</h2>
+      <p class="mt-1 text-sm font-medium text-[#003b5c]/80">Photos</p>
+    </div>
+    <div class="py-4 lg:py-0 lg:px-8">
+      <h2 class="text-4xl font-bold text-[#003b5c]">{{ counts.datasets }}</h2>
+      <p class="mt-1 text-sm font-medium text-[#003b5c]/80">Datasets</p>
+    </div>
+    <div class="py-4 lg:py-0 lg:px-8">
+      <h2 class="text-4xl font-bold text-[#003b5c]">{{ counts.publications }}</h2>
+      <p class="mt-1 text-sm font-medium text-[#003b5c]/80">Publications</p>
+    </div>
+  </div>
+</section>
+
+<!-- Full-bleed 100vh 4-Column Feature Section -->
+<section class="w-full min-h-screen md:h-[100vh] bg-navy-950 overflow-hidden relative">
+  <div class="grid grid-cols-1 md:grid-cols-4 h-full min-h-screen md:min-h-0">
+
+    <!-- Card 1: Antarctica -->
+    <a href="#"
+      class="group relative block w-full h-[500px] md:h-full overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+      <img src="../static/Bharati.jpeg"
+        alt="Bharati Station"
+        class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+      <div
+        class="absolute inset-0 bg-navy-950/20 group-hover:bg-navy-950/80 backdrop-blur-[0px] group-hover:backdrop-blur-sm transition-all duration-300">
+      </div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/60 pointer-events-none">
+      </div>
+
+      <div class="absolute top-0 inset-x-0 p-6 sm:p-8 z-10">
+        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">Bharati</h3>
+      </div>
+
+      <div
+        class="absolute inset-x-0 top-28 bottom-0 p-6 sm:p-8 z-10 flex flex-col justify-start opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+        <p class="text-sm sm:text-base text-ice-100 leading-relaxed font-normal">
+          Established in 2012 at Larsmann Hills. It is India's newest, state-of-the-art facility designed for
+          oceanographic, geological, and atmospheric research.
+        </p>
+        <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mt-6">
+          More info &rarr;
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 2: Polar science -->
+    <a href="#"
+      class="group relative block w-full h-[500px] md:h-full overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+      <img src="../static/Maitri.jpeg"
+        alt="Maitri Station"
+        class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+      <div
+        class="absolute inset-0 bg-navy-950/20 group-hover:bg-navy-950/80 backdrop-blur-[0px] group-hover:backdrop-blur-sm transition-all duration-300">
+      </div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/60 pointer-events-none">
+      </div>
+
+      <div class="absolute top-0 inset-x-0 p-6 sm:p-8 z-10">
+        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">Maitri</h3>
+      </div>
+
+      <div
+        class="absolute inset-x-0 top-28 bottom-0 p-6 sm:p-8 z-10 flex flex-col justify-start opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+        <p class="text-sm sm:text-base text-ice-100 leading-relaxed font-normal">
+          Established in 1989 on the Schirmacher Oasis. It serves as a major base for multidisciplinary scientific
+          experiments and houses India's Antarctic post office.
+        </p>
+        <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mt-6">
+          More info &rarr;
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 3: Polar capabilities -->
+    <a href="https://www.ncpor.res.in/app/webroot/pages/view/340-himadri-station" target="_blank"
+      class="group relative block w-full h-[500px] md:h-full overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
+      <img
+        src="https://www.ncpor.res.in/files/Arctic%20web%20update%20pictures/Himadri-1.JPG"
+        alt="Himadri Station"
+        class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+      <div
+        class="absolute inset-0 bg-navy-950/20 group-hover:bg-navy-950/80 backdrop-blur-[0px] group-hover:backdrop-blur-sm transition-all duration-300">
+      </div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/60 pointer-events-none">
+      </div>
+
+      <div class="absolute top-0 inset-x-0 p-6 sm:p-8 z-10">
+        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">Himadri</h3>
+      </div>
+
+      <div
+        class="absolute inset-x-0 top-28 bottom-0 p-6 sm:p-8 z-10 flex flex-col justify-start opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+        <p class="text-sm sm:text-base text-ice-100 leading-relaxed font-normal">
+          Established in 2008 at Ny-Ålesund, Svalbard, Norway. It is dedicated to glaciology, atmospheric science, and
+          climate change research.
+        </p>
+        <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mt-6">
+          More info &rarr;
+        </span>
+      </div>
+    </a>
+
+    <!-- Card 4: Vessels & Logistics -->
+    <a href="#" class="group relative block w-full h-[500px] md:h-full overflow-hidden">
+      <img src="../static/Dakshin Gangotri.jpeg" alt="Dakshin Gangotri Station"
+        class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out">
+      <div
+        class="absolute inset-0 bg-navy-950/20 group-hover:bg-navy-950/80 backdrop-blur-[0px] group-hover:backdrop-blur-sm transition-all duration-300">
+      </div>
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-transparent to-navy-950/60 pointer-events-none">
+      </div>
+
+      <div class="absolute top-0 inset-x-0 p-6 sm:p-8 z-10">
+        <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow">Dakshin Gangotri</h3>
+      </div>
+
+      <div
+        class="absolute inset-x-0 top-28 bottom-0 p-6 sm:p-8 z-10 flex flex-col justify-start opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none group-hover:pointer-events-auto">
+        <p class="text-sm sm:text-base text-ice-100 leading-relaxed font-normal">
+          Established in 1983 as India's first Antarctic base. It was submerged in ice and decommissioned in 1990; it now serves as a supply and transit stop.
+        </p>
+        <span class="inline-flex items-center gap-2 text-xs font-bold text-amber-300 uppercase tracking-wider mt-6">
+          More info &rarr;
+        </span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- Did You Know Section (Pastel Lavender Fill #CDB4DB) -->
+<section class="bg-[#cdb4db]/35 text-[#003b5c]  min-h-screen flex flex-col justify-center">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h3 class="text-2xl sm:text-3xl font-bold mb-8 text-[#003b5c]">Did You Know?</h3>
+    {% if did_you_know %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      {% for item in did_you_know %}
+      <div class="bg-white/80 backdrop-blur rounded-2xl p-6 border border-[#cdb4db]/50 shadow-sm">
+        <h4 class="text-lg font-bold text-[#003b5c]">{{ item.title }}</h4>
+        <p class="mt-2 text-sm text-[#003b5c]/80 leading-relaxed">{{ item.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="text-[#003b5c]/70">Check back soon for polar facts.</p>{% endif %}
+  </div>
+</section>
+
+<!-- Latest Expeditions Section (Pastel Icy Blue Fill #BDEOFE + Unrounded Sharp Cards matching media_1789366951012.png) -->
+
+
+<!-- News & Institutional Activity Feed Section -->
+<section id="news" class="bg-white text-[#003b5c] py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 block mb-1">Polar Science Outreach</span>
+        <h3 class="text-2xl sm:text-3xl font-bold text-[#003b5c]">News &amp; Updates</h3>
+      </div>
+    </div>
+
+    {% if news_items %}
+    <div
+      class="news-track flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-pl-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      id="news-track">
+      {% for n in news_items %}
+      <article
+        class="news-card snap-start shrink-0 basis-80 max-w-[85vw] bg-white/90 backdrop-blur rounded-2xl border border-[#ffc8dd]/50 overflow-hidden p-6 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between text-xs font-bold text-[#003b5c]/60 uppercase tracking-wide mb-2">
+            <span>{{ n.created_at.strftime('%d %b, %Y') }}</span>
+            <span class="px-2 py-0.5 rounded bg-ice-100 text-navy-950 text-[10px]">{{ n.source_type or 'Update' }}</span>
+          </div>
+          <h4 class="text-base font-bold text-[#003b5c] leading-snug">{{ n.title }}</h4>
+          <p class="mt-2 text-sm text-[#003b5c]/80 leading-relaxed line-clamp-4">{{ n.text }}</p>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-gray-100">
+          {% if n.expedition_id %}
+            <a href="{{ url_for('expedition_detail', expedition_id=n.expedition_id) }}" 
+               class="inline-flex items-center gap-1.5 text-xs font-bold text-steel-500 hover:text-navy-950 transition-colors">
+              <span>Read Detailed Expedition Report</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          {% elif n.asset_id %}
+            <a href="{{ url_for('dataset_metadata', asset_id=n.asset_id) }}" 
+               class="inline-flex items-center gap-1.5 text-xs font-bold text-steel-500 hover:text-navy-950 transition-colors">
+              <span>View Original Dataset &amp; Preview</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          {% elif n.publication_id %}
+            <a href="{{ url_for('publications') }}" 
+               class="inline-flex items-center gap-1.5 text-xs font-bold text-steel-500 hover:text-navy-950 transition-colors">
+              <span>View Publication Details</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          {% else %}
+            <a href="{{ url_for('institutional_activities') }}" 
+               class="inline-flex items-center gap-1.5 text-xs font-bold text-steel-500 hover:text-navy-950 transition-colors">
+              <span>View Activity Details</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 6h7M6 2.5l3.5 3.5L6 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+          {% endif %}
+          {% if current_user.is_authenticated and current_user.role == 'admin' %}
+            <form method="post" action="{{ url_for('delete_home_feed', item_id=n.id) }}" onsubmit="return confirm('Delete this news item permanently?');" class="mt-2 text-right">
+              <button type="submit" class="text-[11px] font-bold text-red-600 hover:underline">Delete News Item</button>
+            </form>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}<p class="text-[#003b5c]/70">No news updates yet.</p>{% endif %}
+  </div>
+</section>
+
+{% endblock %}

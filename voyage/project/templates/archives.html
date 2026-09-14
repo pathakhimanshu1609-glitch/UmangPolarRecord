@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Expedition Archives by Region — Polar Record{% endblock %}
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 min-h-screen">
+  <!-- Title Header -->
+  <div class="mb-10 max-w-4xl">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#003b5c] tracking-tight">Expedition Archives by Region</h1>
+    <p class="text-[#003b5c]/80 text-base sm:text-lg mt-2 font-normal">Select a geographic region to browse expedition reports, weather observations, and field research.</p>
+  </div>
+
+  <!-- 2-Column Grid (Matching media_1789400373643.png exactly) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+    {% for r in regions %}
+      <a href="{{ url_for('archive_region', region=r.value) }}" class="group flex flex-col">
+        <!-- 16:10 / 16:9 Sharp Thumbnail Cover Image -->
+        <div class="w-full aspect-[16/10] bg-navy-950 overflow-hidden">
+          {% if r.value == 'antarctic' %}
+            <img src="https://images.unsplash.com/photo-1598439210625-5067c578f3f6?auto=format&fit=crop&w=1000&q=80" 
+                 alt="Antarctic" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          {% elif r.value == 'arctic' %}
+            <img src="https://images.unsplash.com/photo-1589656966895-2f33e7653819?auto=format&fit=crop&w=1000&q=80" 
+                 alt="Arctic" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          {% elif r.value == 'southern_ocean' %}
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80" 
+                 alt="Southern Ocean" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          {% else %}
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80" 
+                 alt="Himalayan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          {% endif %}
+        </div>
+
+        <!-- Title & Subtitle below Image -->
+        <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold text-[#003b5c] group-hover:text-amber-600 transition-colors leading-snug">
+          {{ r.label }}
+        </h2>
+        
+        <p class="mt-2 text-base text-[#003b5c]/85 leading-relaxed font-normal">
+          Explore {{ region_counts[r.value] }} published expedition logs, scientific measurements, and station records from {{ r.label }}.
+        </p>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

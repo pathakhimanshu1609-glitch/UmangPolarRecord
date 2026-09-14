@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+voyage/.env
+instance/*.db-shm
+instance/*.db-wal
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Upload Dataset — Polar Record{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <h1 class="text-2xl font-semibold text-[#003b5c] mb-6">Upload Dataset</h1>
+  
+  <form method="post" enctype="multipart/form-data" class="bg-white rounded-2xl border border-ice-200 shadow-sm p-8 space-y-5">
+    
+    <!-- Title -->
+    <div>
+      <label class="block text-sm font-medium text-[#003b5c] mb-1.5">Title *</label>
+      <input type="text" name="title" required placeholder="e.g. AWS Temperature and Pressure Observations 2024" 
+             class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none">
+    </div>
+
+    <!-- Primary Category -->
+    <div>
+      <label class="block text-sm font-medium text-[#003b5c] mb-1.5">Primary Category (GCMD Science Keywords) *</label>
+      <select id="categorySelect" name="category" required onchange="onPrimaryCategoryChange()" 
+              class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none">
+        <option value="">Select primary category</option>
+        {% for cat_key, cat_obj in category_map.items() %}
+          <option value="{{ cat_key }}">{{ cat_obj.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Subcategory / Topic (Disabled until Primary Category is selected) -->
+    <div>
+      <label class="block text-sm font-medium text-[#003b5c] mb-1.5">Subcategory / Topic *</label>
+      <select id="subcategorySelect" name="subcategory" required disabled 
+              class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed">
+        <option value="">Select Primary Category first</option>
+      </select>
+      <p class="mt-1 text-xs text-[#003b5c]/60">Select a Primary Category above to activate and populate relevant subcategory options.</p>
+    </div>
+
+    <!-- GCMD Category Summary Box -->
+    <div class="mt-2 space-y-1.5 text-xs text-[#003b5c]/80 bg-ice-50 p-4 rounded-xl border border-ice-200">
+      <p class="font-bold text-[#003b5c] text-xs uppercase tracking-wider mb-1">GCMD Science Keywords Hierarchy</p>
+      <p><strong class="text-[#003b5c]">Atmosphere:</strong> Altitude, Atmospheric Chemistry, Electricity, Pressure, Radiation, Temperature, Winds, Ozone, Ionosphere, Clouds, Precipitation.</p>
+      <p><strong class="text-[#003b5c]">Cryosphere &amp; Oceans:</strong> Glaciers, Ice Sheets, Ice Cores, Sea Ice, Permafrost, CTD Profiles, Ocean Currents, Bathymetry, Salinity.</p>
+      <p><strong class="text-[#003b5c]">Earth &amp; Climate:</strong> Climate Indicators, Land Surface, Paleoclimate, Solid Earth, Biosphere, Sun-Earth Interaction, Spectral/Engineering.</p>
+    </div>
+
+    <!-- Region -->
+    <div>
+      <label class="block text-sm font-medium text-[#003b5c] mb-1.5">Region *</label>
+      <select name="region" required class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none">
+        <option value="">Select region</option>
+        {% for r in regions %}<option value="{{ r.value }}">{{ r.label }}</option>{% endfor %}
+      </select>
+    </div>
+
+    <!-- Linked Report -->
+    <div>
+      <label class="block text-sm font-medium text-[#003b5c] mb-1.5">Link to an existing report (optional)</label>
+      <select name="expedition_id" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm focus:ring-2 focus:ring-amber-400 focus:outline-none">
+        <option value="">None — standalone dataset</option>
+        {% for e in expeditions %}<option value="{{ e.id }}">{{ e.title }}</option>{% endfor %}
+      </select>
+    </div>
+
+    <!-- File Upload -->
+    <div>
+      <label class="block text-sm font-medium text-[#003b5c] mb-1.5">Dataset file (CSV, XLSX, JSON) *</label>
+      <input type="file" name="file" required accept=".csv,.xlsx,.xls,.json" 
+             class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm file:mr-4 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-steel-500 file:text-white">
+      <p class="mt-1 text-xs text-[#003b5c]/60">The system will parse this dataset, enable tabular previewing, and write a plain student explanation using AI.</p>
+    </div>
+
+    <button type="submit" class="px-6 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 text-navy-950 text-sm font-bold transition-colors shadow-sm">
+      Upload Dataset
+    </button>
+  </form>
+</div>
+
+<script>
+  const GCMD_MAP = {{ category_map|tojson|safe }};
+
+  function onPrimaryCategoryChange() {
+    const catVal = document.getElementById('categorySelect').value;
+    const subSelect = document.getElementById('subcategorySelect');
+
+    subSelect.value = ""; // Reset selected subcategory value
+
+    if (!catVal || !GCMD_MAP[catVal]) {
+      subSelect.disabled = true;
+      subSelect.innerHTML = '<option value="">Select Primary Category first</option>';
+      return;
+    }
+
+    const subcats = GCMD_MAP[catVal].subcategories || [];
+    let optionsHtml = '<option value="">Select Subcategory / Topic</option>';
+    subcats.forEach(sub => {
+      optionsHtml += `<option value="${sub.value}">${sub.label}</option>`;
+    });
+
+    subSelect.innerHTML = optionsHtml;
+    subSelect.disabled = false;
+  }
+
+  document.addEventListener('DOMContentLoaded', onPrimaryCategoryChange);
+</script>
+{% endblock %}

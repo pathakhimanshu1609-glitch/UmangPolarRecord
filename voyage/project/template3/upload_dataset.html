@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Upload Dataset{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <h1 class="text-2xl font-semibold text-navy-950 mb-6">Upload Dataset</h1>
+  <form method="post" enctype="multipart/form-data" class="bg-white rounded-2xl border border-ice-200 shadow-sm p-8 space-y-5">
+    <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Title *</label><input type="text" name="title" required class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm"></div>
+    <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Scientific Sub-category *</label>
+      <select name="category" required class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm">
+        <option value="">Select sub-category</option>
+        {% for c in categories %}
+          <option value="{{ c.value }}">{{ c.label }}</option>
+        {% endfor %}
+      </select>
+      <div class="mt-2 space-y-1 text-xs text-navy-700/70 bg-ice-50 p-3 rounded-lg border border-ice-200">
+        <p><strong class="text-navy-900">Meteorological / Weather:</strong> AWS (Automatic Weather Station) readings (temperature, wind, humidity, air pressure).</p>
+        <p><strong class="text-navy-900">Glaciology:</strong> Ice-core measurements, glacier mass balance, snow depth, surface velocity.</p>
+        <p><strong class="text-navy-900">Oceanography:</strong> CTD data, sea-ice extent, ocean currents.</p>
+        <p><strong class="text-navy-900">Atmospheric Science:</strong> Aerosol & black carbon measurements, greenhouse gas concentrations.</p>
+      </div>
+    </div>
+    <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Region *</label>
+      <select name="region" required class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm">
+        <option value="">Select region</option>
+        {% for r in regions %}<option value="{{ r.value }}">{{ r.label }}</option>{% endfor %}
+      </select>
+    </div>
+    <div><label class="block text-sm font-medium text-navy-900 mb-1.5">Link to an existing report (optional)</label>
+      <select name="expedition_id" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm">
+        <option value="">None — standalone dataset</option>
+        {% for e in expeditions %}<option value="{{ e.id }}">{{ e.title }}</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-navy-900 mb-1.5">Dataset file (CSV, XLSX, JSON) *</label>
+      <input type="file" name="file" required accept=".csv,.xlsx,.xls,.json" class="w-full rounded-lg border border-ice-200 px-3 py-2.5 text-sm file:mr-4 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-steel-500 file:text-white">
+      <p class="mt-1 text-xs text-navy-700/60">The system will parse this and automatically write a plain-language "Did You Know?" homepage snippet from it.</p>
+    </div>
+    <button type="submit" class="px-6 py-2.5 rounded-full bg-steel-500 text-white text-sm font-semibold hover:bg-steel-600">Upload</button>
+  </form>
+</div>
+{% endblock %}

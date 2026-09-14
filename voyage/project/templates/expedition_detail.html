@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ expedition.title }}{% endblock %}
+{% block content %}
+<section class="max-w-5xl mx-auto sm:px-6 lg:px-8 ">
+  <a href="{{ url_for('archives') }}" class="text-sm text-[#003b5c]/60 hover:text-[#003b5c]">&larr; Back to archives</a>
+
+  <div class="mt-3 flex flex-wrap items-center gap-3">
+    <h1 class="text-3xl sm:text-4xl font-semibold text-[#003b5c]">{{ expedition.title }}</h1>
+    {% if expedition.status == "pending" %}
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-sm font-semibold">Pending approval</span>
+    {% endif %}
+  </div>
+
+  <dl class="grid grid-cols-2 sm:grid-cols-4 gap-5 border-t border-b border-navy-950/10 py-5 mt-6">
+    <div><dt class="text-xs uppercase tracking-wide text-[#003b5c]/50">Expedition number</dt><dd class="mt-1 text-base text-[#003b5c]">{{ expedition.expedition_number or "—" }}</dd></div>
+    <div><dt class="text-xs uppercase tracking-wide text-[#003b5c]/50">Season</dt><dd class="mt-1 text-base text-[#003b5c]">{{ expedition.season or "—" }}</dd></div>
+    <div><dt class="text-xs uppercase tracking-wide text-[#003b5c]/50">Region</dt><dd class="mt-1 text-base text-[#003b5c]">{{ expedition.region or "—" }}</dd></div>
+    <div><dt class="text-xs uppercase tracking-wide text-[#003b5c]/50">Lead PI</dt><dd class="mt-1 text-base text-[#003b5c]">{{ expedition.lead_pi or "—" }}</dd></div>
+  </dl>
+
+  <h2 class="text-2xl font-semibold text-[#003b5c] mt-10 mb-3">Overview</h2>
+  <p class="text-[#003b5c]/80 leading-relaxed max-w-3xl">{{ expedition.summary or "No summary generated yet." }}</p>
+
+  {% if photo_assets %}
+    <h2 class="text-2xl font-semibold text-[#003b5c] mt-10 mb-3">Images</h2>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      {% for a in photo_assets %}
+        <div class="block rounded-lg overflow-hidden border border-ice-200 cursor-pointer group relative"
+             onclick="openLightbox('{{ url_for('uploaded_file', filename=a.file_path.split('/', 1)[-1]) }}', '{{ (a.title or a.original_filename)|e }}', 'Expedition Photo')">
+          <img src="{{ url_for('uploaded_file', filename=a.file_path.split('/', 1)[-1]) }}" class="w-full h-32 object-cover group-hover:scale-105 transition-transform" alt="{{ a.original_filename }}">
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors"></div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <h2 class="text-2xl font-semibold text-[#003b5c] mt-10 mb-3">Documents</h2>
+  {% if doc_assets %}
+    <div class="space-y-2.5">
+      {% for a in doc_assets %}
+        <div class="flex items-center justify-between gap-4 px-4 py-3.5 rounded-lg bg-white border border-navy-950/10">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="shrink-0 text-[0.68rem] font-bold tracking-wide px-2 py-1 rounded bg-ice-100 text-[#003b5c]">{{ a.asset_type }}</span>
+            <span class="text-[#003b5c] truncate font-semibold">{{ a.original_filename }}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="previewAssetFile({{ a.id }})" 
+                    class="px-4 py-1.5 rounded-full bg-glacier-400/40 text-sm font-bold text-navy-950 hover:bg-glacier-400 transition-colors">
+              Preview
+            </button>
+            <a class="px-4 py-1.5 rounded-full border border-navy-950/20 text-sm font-bold text-[#003b5c] hover:bg-navy-950 hover:text-ice-50 transition-colors"
+               href="{{ url_for('uploaded_file', filename=a.file_path.split('/', 1)[-1], download=1) }}">Download</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}<p class="text-[#003b5c]/60">No documents attached.</p>{% endif %}
+
+  {% if current_user.is_authenticated %}
+    <div class="mt-10 pt-6 border-t border-navy-950/10 flex flex-wrap gap-3">
+      {% if expedition.status == "pending" %}
+        <form method="post" action="{{ url_for('publish_expedition', expedition_id=expedition.id) }}">
+          <button class="px-5 py-2.5 rounded-full bg-glacier-500 text-white text-sm font-semibold hover:bg-glacier-600" type="submit">Publish this record</button>
+        </form>
+      {% endif %}
+      <form method="post" action="{{ url_for('generate', expedition_id=expedition.id) }}">
+        <button class="px-5 py-2.5 rounded-full bg-amber-400 text-navy-950 text-sm font-bold hover:bg-amber-500 transition-colors shadow-sm" type="submit">
+          Generate Content (1 Website Post + 2 Social Captions)
+        </button>
+      </form>
+      {% if current_user.is_authenticated and current_user.role == 'admin' %}
+        <form method="post" action="{{ url_for('delete_expedition', expedition_id=expedition.id) }}" onsubmit="return confirm('Delete this entire expedition record and all attached files permanently?');">
+          <button class="px-5 py-2.5 rounded-full bg-red-100 text-red-600 hover:bg-red-600 hover:text-white text-sm font-bold transition-colors" type="submit">
+            Delete Expedition
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

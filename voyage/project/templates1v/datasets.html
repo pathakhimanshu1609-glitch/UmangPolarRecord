@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Datasets{% endblock %}
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+  <h1 class="text-3xl font-semibold text-navy-950 mb-6">Scientific Datasets</h1>
+  <div class="flex flex-wrap gap-2 mb-8">
+    <a href="{{ url_for('datasets') }}" class="px-4 py-2 rounded-full border border-navy-950/15 text-sm font-medium {{ 'bg-navy-950 text-ice-50' if not selected_region else 'text-navy-900 hover:bg-ice-100' }}">All Regions</a>
+    {% for r in regions %}
+      <a href="{{ url_for('datasets', region=r.value) }}" class="px-4 py-2 rounded-full border border-navy-950/15 text-sm font-medium {{ 'bg-navy-950 text-ice-50' if selected_region == r.value else 'text-navy-900 hover:bg-ice-100' }}">{{ r.label }}</a>
+    {% endfor %}
+  </div>
+  {% if assets %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for a in assets %}
+        <div class="bg-white rounded-xl border border-ice-200 p-5">
+          <span class="inline-block text-xs font-bold uppercase tracking-wide px-2 py-1 rounded bg-steel-500/10 text-steel-600 mb-2">{{ a.expedition.region or "Unspecified region" }}</span>
+          <h3 class="text-base font-semibold text-navy-950">{{ a.title or a.original_filename }}</h3>
+          <p class="text-sm text-navy-700/70 mt-1">{{ a.expedition.title }} &middot; {{ a.expedition.season or "" }}</p>
+          <a href="{{ url_for('uploaded_file', filename=a.file_path.split('/', 1)[-1]) }}" class="mt-4 inline-block px-4 py-1.5 rounded-full border border-steel-500 text-steel-600 hover:bg-steel-500 hover:text-white text-sm font-medium transition-colors">Download</a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}<p class="text-navy-700/70">No datasets found for this region.</p>{% endif %}
+</section>
+{% endblock %}
