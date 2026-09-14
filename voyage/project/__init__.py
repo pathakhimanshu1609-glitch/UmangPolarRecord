@@ -1,4 +1,5 @@
 import os
+import shutil
 from flask import Flask
 from flask_login import LoginManager
 from flask_sqlalchemy import SQLAlchemy
@@ -10,9 +11,23 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 load_dotenv(os.path.join(basedir, '..', '.env'))
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'change-this-in-.env')
-db_path = os.path.abspath(os.path.join(basedir, '..', 'instance', 'voyage.db'))
-app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', f'sqlite:///{db_path}')
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'polar-secret-key-2026')
+
+# Handle SQLite DB resolution & serverless /tmp copying for Vercel
+bundled_db = os.path.abspath(os.path.join(basedir, '..', 'instance', 'voyage.db'))
+tmp_db = '/tmp/voyage.db'
+
+if os.environ.get('VERCEL') or not os.access(os.path.dirname(bundled_db) or '.', os.W_OK):
+    if os.path.exists(bundled_db) and not os.path.exists(tmp_db):
+        try:
+            shutil.copy2(bundled_db, tmp_db)
+        except Exception:
+            pass
+    active_db = tmp_db if os.path.exists(tmp_db) else bundled_db
+else:
+    active_db = bundled_db
+
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', f'sqlite:///{active_db}')
 app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
     'connect_args': {
         'timeout': 30,
@@ -29,7 +44,7 @@ from sqlalchemy.engine import Engine
 def set_sqlite_pragma(dbapi_connection, connection_record):
     try:
         cursor = dbapi_connection.cursor()
-        cursor.execute("PRAGMA journal_mode=WAL;")
+        cursor.execute("PRAGMA journal_mode=DELETE;")
         cursor.execute("PRAGMA synchronous=NORMAL;")
         cursor.close()
     except Exception:
@@ -44,7 +59,6 @@ app.config['UPLOAD_FOLDER'] = os.path.join(app.root_path, 'static', 'uploads')
 try:
     os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 except OSError:
-    # Vercel serverless filesystem is read-only; fallback to /tmp if needed
     app.config['UPLOAD_FOLDER'] = '/tmp'
 
 ALLOWED_EXTENSIONS = {
@@ -65,3 +79,9 @@ def allowed_file(filename, asset_type):
 
 from project.models import Admin
 from project import routes
+
+with app.app_context():
+    try:
+        db.create_all()
+    except Exception:
+        pass
