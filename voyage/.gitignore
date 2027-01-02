@@ -3,6 +3,9 @@
 venv/
 env/
 
+#uploads
+uploads/
+
 # Python cache/compiled files
 __pycache__/
 *.pyc
